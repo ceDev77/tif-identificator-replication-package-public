@@ -1,0 +1,10 @@
+.venv
+
+.env
+.env.*
+*.env
+!.env.example
+*.bak
+__pycache__/
+.ipynb_checkpoints/
+checkpoint-*/

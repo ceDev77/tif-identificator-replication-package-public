@@ -1,10 +1,13 @@
-# Pacote de replicação — v0.1.0
+# Pacote de replicação — v0.1.1
 
-Este snapshot preliminar do experimento preserva os resultados da versão
-sanitizada de origem. O conjunto de inferência contém 5.469 registros, dos
-quais 748 foram previstos pelo classificador como TIF. A análise de
-concordância contém 200 pares de anotações. Os resultados da versão final
-da monografia entrarão em uma versão posterior.
+A análise de concordância desta versão corresponde à monografia.
+Dos 400 pares de anotações, 332 concordaram (83,00%, kappa de Cohen
+de 0,6600). Nas 300 issues anotadas após a rodada de calibração,
+houve 254 concordâncias (84,67%, kappa de Cohen de 0,6944).
+
+A inferência continua sendo a do snapshot preliminar v0.1.0, com
+5.469 registros e 748 previsões TIF. Os resultados finais de
+inferência da monografia serão incorporados em uma versão posterior.
 
 Os ZIPs de treinamento e as nuvens de palavras não fazem parte deste
 snapshot. Os arquivos `trainer_state_*.json` em `training/results/`
@@ -107,11 +110,25 @@ Exploratory data-analysis notebooks and generated figures.
 
 ## Annotation Agreement
 
-The annotation-agreement materials support an independent second-annotator review conducted in two stratified rounds of 100 issues each, with 50 TIF and 50 non-TIF cases per round. The sample and label files are paired through `sample_id`; `preprocessing/compute_cohens_kappa.py` is provided to compare the two sets of labels and calculate Cohen’s kappa.
+The agreement sample contains 400 issues, randomly selected from the
+researcher's initial labels (200 TIF and 200 non-TIF). The second
+annotator labeled the first 100 issues without seeing the initial
+labels. The annotators then discussed disagreements to clarify the
+criteria. The second annotator labeled the remaining 300 issues without
+seeing the corresponding initial labels.
+
+Overall agreement uses all 400 pairs and retains the labels recorded
+before discussion for the first 100. The post-calibration result uses
+only the remaining 300. The sample and comparison files are paired by
+sample_id. Use preprocessing/compute_cohens_kappa.py to compute Cohen's
+kappa from the paired labels.
 
 ### Annotation sampling note
 
-The `sample_annotation_subset.py` script generates a stratified subset of 100 issues, composed of 50 TIF and 50 non-TIF cases, using a fixed random seed for reproducibility. To generate an additional independent subset, the random seed should be changed. When creating multiple annotation rounds, previously selected issues should also be excluded to avoid overlap between subsets, since changing the seed alone does not guarantee disjoint samples.
+The sample_annotation_subset.py helper produces a stratified subset of
+100 issues (50 TIF and 50 non-TIF) with a fixed random seed. The 400
+paired records supplied in this release are the inputs for reproducing
+the reported agreement.
 
 ## Requirements
 
